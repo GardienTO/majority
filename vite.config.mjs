@@ -51,7 +51,7 @@ ${menu}
 </div>
 <footer>
 <a href="forum?t=-1">Règlement</a> · &copy; 2010 <a href="https://motion-twin.com/" target="_blank" rel="noopener"><img src="img/design/logo_mt.gif" alt="Motion Twin" width="113" height="14"></a>
-<div>Portage HTML5 non officiel et non commercial de Majority. Questions : Studio Quiz, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>.</div>
+<div>Portage HTML5 non officiel et non commercial de Majority.</div>
 </footer>
 <script type="module" src="./js/pages/${nom}.js"></script>
 </body>

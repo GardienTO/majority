@@ -12,7 +12,8 @@ const TITRE_MAX = 60, TEXTE_MAX = 4000;
 const REGLEMENT = {
 	id: -1, titre: 'Règles générales du forum', epingle: true, ferme: true,
 	texte: 'Bienvenue sur le forum de Majority !\n\nRacontez vos parties, vos questions les plus drôles et vos stratégies de mouton, posez vos questions.\n'
-		+ 'Restez courtois, pas de flood, et un sujet par question. La majorité vous remercie :)',
+		+ 'Restez courtois, pas de flood, et un sujet par question. La majorité vous remercie :)\n\n'
+		+ 'Les questions du jeu viennent de Studio Quiz (Motion Twin et ses joueurs), sous licence CC BY-NC-SA 4.0 : https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr',
 };
 
 export const net = (v, max, lignes) => (typeof v === 'string' ? v : '').replace(/\r\n?/g, '\n')

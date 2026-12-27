@@ -36,7 +36,7 @@ function boutonAgenda(r) {
 		outlook: ['Outlook.com', 'https://outlook.live.com/calendar/0/deeplink/compose?' + new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: titre, startdt: new Date(r.debut).toISOString(), enddt: new Date(fin).toISOString(), body: details })],
 	};
 	const ici = /iPhone|iPad|Mac/.test(navigator.userAgent) ? 'apple' : /Windows/.test(navigator.userAgent) ? 'windows' : 'google';
-	const menu = creer('details', { className: 'agenda' }, creer('summary', {}, creer('img', { src: 'img/timer.gif', alt: '' }), 'Ajouter à mon agenda'),
+	const menu = creer('details', { className: 'agenda' }, creer('summary', {}, creer('img', { src: 'img/icons/carnet.gif', alt: '' }), 'Ajouter à mon agenda'),
 		creer('div', {}, ...[ici, ...Object.keys(choix).filter(k => k !== ici)].map(k => {
 			const [textContent, href] = choix[k];
 			const a = creer('a', { textContent, href, ...href !== ics && { target: '_blank', rel: 'noopener' } });
