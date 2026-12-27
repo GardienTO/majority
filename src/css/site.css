@@ -197,4 +197,4 @@ h1 { margin: 12px 20px 0; font-size: 18pt; }
 }
 /* Le chronomètre du jeu a 3 pixels de vide autour */
 nav img[src$="timer.gif"] { width: 22px; height: 22px; margin: -3px; }
-#plus, #moutons { text-wrap: balance; }
+#moutons { text-wrap: balance; }

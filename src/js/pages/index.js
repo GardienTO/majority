@@ -4,9 +4,7 @@ import { $, charger, connexion, creer, poster } from './common.js';
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 charger().then(p => {
 	const d = p.donnees;
-	$('#nb').textContent = $('#assez').textContent = d.joueurs;
-	$('#max').textContent = d.joueursMax;
-	$('#plus').hidden = d.joueursMax <= d.joueurs;
+	$('#nb').textContent = d.joueurs;
 	$('#vies').textContent = d.vies;
 	$('#moutons').hidden = !d.moutons;
 	$('#attente').textContent = d.attente >= 60 ? pluriel(Math.round(d.attente / 60), 'minute') : pluriel(d.attente, 'seconde');

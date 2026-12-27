@@ -36,7 +36,7 @@ async function pageBetisier({ page }) {
 }
 
 const PAGES = {
-	index: async () => ({ rdv: await prochain(), joueurs: RULES.joueurs, joueursMax: RULES.joueursMax, vies: RULES.vies - 1, moutons: RULES.moutons, attente: RULES.attente / 1000, enLigne: joueursEnLigne(), ferme: settings.ferme ? settings.raison || FERMETURE : null }),
+	index: async () => ({ rdv: await prochain(), joueurs: RULES.joueurs, vies: RULES.vies - 1, moutons: RULES.moutons, attente: RULES.attente / 1000, enLigne: joueursEnLigne(), ferme: settings.ferme ? settings.raison || FERMETURE : null }),
 	play: () => null,
 	stats: req => req.joueur && playerPage(req.joueur, req.joueur.id),
 	user: req => playerPage(req.joueur, entier(req.query.id)),
