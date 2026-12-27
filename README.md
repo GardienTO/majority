@@ -50,7 +50,7 @@ L'original attendait 50 vrais joueurs. Ici, il en faut 20. Au-delà, la salle co
 
 ## Forum, avatars et administration
 
-- **Forum** : lisible par tous, écrit par les joueurs. Mise en forme, smileys, dés, citations `@pseudo`, messages non lus.
+- **Forum** : lisible par tous, écrit par les joueurs. Mise en forme, smileys, dés, citations `@pseudo`, messages non lus. Il peut être relié à une section du forum d'Eternaltwin (voir `INSTALL.md`).
 - **Avatar** : « Changer d'avatar » sur sa page. L'image est recadrée en 110 x 110 et montrée en partie, sur le forum et dans la barre du haut.
 - **Rendez-vous** : un joueur propose une date, les autres s'inscrivent. Les inscrits peuvent l'ajouter à leur agenda (Google, ou fichier `.ics` pour les autres), qui se charge du rappel : le site n'envoie ni notification ni mail. Un addon facultatif prévient quand la salle ouvre. La salle ouvre 5 minutes avant, à part des parties ordinaires, et les moutons n'arrivent qu'à l'heure dite. Elle attend l'heure et accueille plus de monde qu'une partie ordinaire, jusqu'à 100 joueurs (réglable) ; au-delà, une deuxième salle s'ouvre. Dès que cinq autres joueurs sont inscrits, l'auteur ne peut plus l'annuler, seulement se désinscrire ; un administrateur le peut toujours.
 - **Administration** (`/admin`) : tableau de bord, joueurs (points, pseudo, rôle, parole, bannissement), parties en cours et passées, messages du forum, bêtisier, rendez-vous, annonce, fermeture du site, réglages, journal de tout ce qui a été fait.

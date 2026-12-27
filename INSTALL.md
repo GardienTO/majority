@@ -24,6 +24,20 @@ Il reste à demander à un administrateur d'Eternaltwin :
 | `WSS_PORT` | le `wss_port` du canal, où nginx relaie `/ws` |
 | `MAJORITY_ADMINS` | facultatif : ids Eternaltwin des administrateurs, séparés par des virgules. Sans elle, le compte de l'auteur du portage ; `aucun` : personne |
 
+## Partager le forum avec Eternaltwin
+
+Facultatif : sans ce réglage, le forum reste propre au site. Une fois relié, il montre la section de Majority du forum
+d'Eternaltwin, et les joueurs y écrivent en leur nom, d'ici ou de là-bas. À faire dans cet ordre :
+
+1. demander à Eternaltwin la permission `forum:write` pour l'application (avant l'étape 3 : sinon toutes les connexions sont
+   refusées) ;
+2. avoir une section pour Majority : un administrateur d'Eternaltwin, ou un propriétaire de l'application, peut la créer ;
+3. mettre la clé de la section dans `MAJORITY_ETWIN_FORUM`, puis relancer le serveur.
+
+Les joueurs déjà connectés se reconnectent une fois pour pouvoir écrire. Les anciens sujets restent lisibles ; la première
+réponse à l'un d'eux crée sa suite chez Eternaltwin. La modération des messages partagés se fait là-bas. Pour revenir en
+arrière, vider la variable : le forum du site reprend avec les messages déjà recopiés.
+
 ## Ailleurs
 
 ```sh

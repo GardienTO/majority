@@ -8,6 +8,7 @@ import { COOKIE, createSession, readSession } from '../core/session.mjs';
 import { createPlayer } from '../game/players.mjs';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const SCOPE = ETERNALTWIN?.forum ? 'base forum:write' : 'base';
 
 async function account(code) {
 	try {
@@ -17,7 +18,8 @@ async function account(code) {
 		});
 		const self = await request('api/v1/auth/self', { token: access_token });
 		if (self.type !== 'AccessToken' || !UUID.test(self.user?.id)) throw new Error('réponse inattendue');
-		return { id: self.user.id, name: self.user.display_name?.current?.value ?? '' };
+		// Le jeton n'est gardé que si le joueur a accepté l'écriture sur le forum
+		return { id: self.user.id, name: self.user.display_name?.current?.value ?? '', acces: ETERNALTWIN.forum && self.scopes?.forum_write ? access_token : undefined };
 	} catch (e) {
 		console.error('Majority : Eternaltwin :', e.message);
 		throw new HttpError('Eternaltwin a refusé la connexion ou ne répond pas : réessayez dans un moment.', 502);
@@ -35,19 +37,22 @@ async function accountPlayer({ id, name }) {
 
 async function login(req, res) {
 	const state = crypto.randomBytes(16).toString('hex');
-	await createSession(req, res, { donnees: { state } });
-	res.redirect(`${ETERNALTWIN.uri}oauth/authorize?` + new URLSearchParams({ response_type: 'code', client_id: ETERNALTWIN.client, redirect_uri: siteUrl(req) + 'auth/etwin', scope: 'base', state }));
+	// Demandée depuis le forum, la connexion y ramène
+	const { forum } = req.query, vers = forum === undefined ? 'play' : /^[1-9]\d{0,8}$/.test(forum) ? 'forum?t=' + forum : 'forum';
+	await createSession(req, res, { donnees: { state, vers } });
+	res.redirect(`${ETERNALTWIN.uri}oauth/authorize?` + new URLSearchParams({ response_type: 'code', client_id: ETERNALTWIN.client, redirect_uri: siteUrl(req) + 'auth/etwin', scope: SCOPE, state }));
 }
 
 async function comeBack(req, res) {
 	const { code, state, error } = req.query;
-	const expected = (await readSession(req.cookies[COOKIE]))?.donnees.state;
+	const { state: expected, vers = 'play' } = (await readSession(req.cookies[COOKIE]))?.donnees ?? {};
 	if (!expected || expected !== state) throw new HttpError('La demande de connexion a expiré : recommencez.');
 	if (error !== undefined) throw new HttpError('Connexion avec Eternaltwin annulée.');
-	const j = await accountPlayer(await account(code));
+	const compte = await account(code);
+	const j = await accountPlayer(compte);
 	if (j.banni) throw new HttpError('Ce compte a été banni.', 403);
-	await createSession(req, res, { joueur: j.id });
-	res.redirect(BASE + 'play');
+	await createSession(req, res, { joueur: j.id, donnees: { acces: compte.acces } });
+	res.redirect(BASE + vers);
 }
 
 export async function etwin(req, res) {

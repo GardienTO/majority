@@ -25,7 +25,8 @@ export async function playerOf(req, res) {
 	const s = await readSession(req.cookies?.[COOKIE]);
 	if (!s?.joueur) return null;
 	if (res) await extendSession(req, res, s);
-	return presentPlayer(s.joueur);
+	const j = await presentPlayer(s.joueur);
+	return j && Object.assign(j, { acces: s.donnees.acces });
 }
 
 export function createApp() {

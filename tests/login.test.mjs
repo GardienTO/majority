@@ -1,65 +1,15 @@
 // Connexion avec Eternaltwin, réglages écrits par Katal : adresse publique, sous-dossier et port du WebSocket
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import http from 'node:http';
-import net from 'node:net';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { PGlite } from '@electric-sql/pglite';
 import WebSocket from 'ws';
+import { db, entrer, lancer, partir, port, reglages, url, uuid, wssPort } from './etwin.mjs';
 
-const portLibre = () => new Promise(ok => {
-	const s = net.createServer().listen(0, '127.0.0.1', () => {
-		const { port } = s.address();
-		s.close(() => ok(port));
-	});
-});
-const [port, wssPort, etwinPort] = [await portLibre(), await portLibre(), await portLibre()];
-const uuid = nom => createHash('md5').update(nom).digest('hex').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
-const reglages = {
-	PORT: String(port), WSS_PORT: String(wssPort), HOST: '127.0.0.1', SELF_URL: `http://127.0.0.1:${port}/majority`, DATABASE_URL: 'postgres://personne@127.0.0.1:1/rien',
-	ETERNALTWIN_URL: `http://127.0.0.1:${etwinPort}`, ETERNALTWIN_CLIENT_ID: 'majority@clients', ETERNALTWIN_CLIENT_SECRET: 'secret', MAJORITY_ETWIN_API: '',
-	MAJORITY_ADMINS: uuid('Patronne'), MAJORITY_CONNEXION_LOCALE: '',
-};
-Object.assign(process.env, reglages);
-const { closeDb, db, migrate, usePglite } = await import('../server/core/db.mjs');
-const { startServer } = await import('../server/server.mjs');
-const url = reglages.SELF_URL + '/';
+let fermer;
+before(async () => { fermer = await lancer(); });
+after(() => fermer());
 
-// Eternaltwin réduit à la connexion : le code est le nom du compte
-const eternaltwin = http.createServer(async (req, res) => {
-	let corps = '';
-	for await (const c of req) corps += c;
-	const jeton = req.headers.authorization?.replace('Bearer ', '');
-	const [statut, reponse] = req.url === '/oauth/token' && jeton === 'Basic ' + Buffer.from('majority@clients:secret').toString('base64') && JSON.parse(corps).code !== 'refuse'
-		? [200, { access_token: encodeURIComponent(JSON.parse(corps).code) }]
-		: req.url === '/api/v1/auth/self' ? [200, { type: 'AccessToken', user: { id: uuid(decodeURIComponent(jeton)), display_name: { current: { value: decodeURIComponent(jeton).split('#')[0] } } } }] : [401, {}];
-	res.writeHead(statut, { 'Content-Type': 'application/json' }).end(JSON.stringify(reponse));
-});
-let s;
-before(async () => {
-	usePglite(await PGlite.create());
-	await migrate();
-	await new Promise(ok => eternaltwin.listen(etwinPort, '127.0.0.1', ok));
-	s = await startServer();
-});
-after(async () => {
-	await s.close();
-	await closeDb();
-	eternaltwin.close();
-});
-
-const cookieDe = r => r.headers.getSetCookie().findLast(c => /^majority_session=./.test(c))?.split(';')[0];
-async function partir() {
-	const r = await fetch(url + 'auth/etwin', { redirect: 'manual' });
-	const cible = new URL(r.headers.get('location')), cookie = cookieDe(r);
-	return { cible, cookie, revenir: (q, c = cookie) => fetch(`${url}auth/etwin?` + new URLSearchParams({ state: cible.searchParams.get('state'), ...q }), { headers: { cookie: c }, redirect: 'manual' }) };
-}
-async function entrer(code) {
-	const r = await (await partir()).revenir({ code });
-	return { statut: r.status, vers: r.headers.get('location'), cookie: cookieDe(r), compte: await db.one('SELECT id, pseudo FROM joueurs WHERE etwin_id = $1', uuid(code)) };
-}
 const nombre = () => db.val('SELECT COUNT(*)::int FROM joueurs');
 
 test('Eternaltwin est la seule entrée', async () => {
@@ -116,15 +66,15 @@ test('WebSocket sur son propre port, depuis le site seulement', async () => {
 });
 
 test('le serveur ne démarre pas sans ses réglages', () => {
-	const lancer = plus => {
+	const demarrer = plus => {
 		const { status, stderr } = spawnSync(process.execPath, [path.join(import.meta.dirname, '../server/index.mjs')], { env: { ...process.env, ...plus }, encoding: 'utf8', timeout: 20000 });
 		assert.equal(status, 1);
 		return stderr;
 	};
-	for (const nom of ['ETERNALTWIN_URL', 'ETERNALTWIN_CLIENT_ID', 'ETERNALTWIN_CLIENT_SECRET', 'DATABASE_URL', 'SELF_URL']) assert.match(lancer({ [nom]: '' }), new RegExp(`${nom} est obligatoire`));
+	for (const nom of ['ETERNALTWIN_URL', 'ETERNALTWIN_CLIENT_ID', 'ETERNALTWIN_CLIENT_SECRET', 'DATABASE_URL', 'SELF_URL']) assert.match(demarrer({ [nom]: '' }), new RegExp(`${nom} est obligatoire`));
 	const https = { SELF_URL: 'https://majority.example' };
-	assert.match(lancer({ ...https, MAJORITY_CONNEXION_LOCALE: 'true' }), /refusée en https/);
-	assert.match(lancer({ ...https, ETERNALTWIN_CLIENT_SECRET: 'dev_secret' }), /refusé en https/);
-	assert.match(lancer({ MAJORITY_ADMINS: 'Alice' }), /ids Eternaltwin attendus/);
-	assert.match(lancer({}), /base de données inaccessible/);
+	assert.match(demarrer({ ...https, MAJORITY_CONNEXION_LOCALE: 'true' }), /refusée en https/);
+	assert.match(demarrer({ ...https, ETERNALTWIN_CLIENT_SECRET: 'dev_secret' }), /refusé en https/);
+	assert.match(demarrer({ MAJORITY_ADMINS: 'Alice' }), /ids Eternaltwin attendus/);
+	assert.match(demarrer({}), /base de données inaccessible/);
 });

@@ -16,6 +16,7 @@ services:
       ETERNALTWIN_CLIENT_ID: majority@clients
       ETERNALTWIN_CLIENT_SECRET: dev_secret
       MAJORITY_ETWIN_API: http://eternaltwin:50320
+      MAJORITY_ETWIN_FORUM: ${MAJORITY_ETWIN_FORUM:-}
       # Avec l'Eternaltwin de test, un nom suffit.
       MAJORITY_ADMINS: ${MAJORITY_ADMINS:-Alice}
     ports:

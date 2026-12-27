@@ -132,6 +132,16 @@ CREATE TABLE IF NOT EXISTS forum_lectures (
 	PRIMARY KEY (joueur, sujet)
 );
 
+-- Forum relié à celui d'Eternaltwin : ids là-bas, et nom de l'auteur, qui n'a peut-être jamais joué ici
+ALTER TABLE forum_sujets
+	ADD COLUMN IF NOT EXISTS auteur TEXT,
+	ADD COLUMN IF NOT EXISTS etwin_id UUID UNIQUE,
+	ADD COLUMN IF NOT EXISTS etwin_vu TEXT;  -- état dans la liste à la dernière lecture
+ALTER TABLE forum_messages
+	ADD COLUMN IF NOT EXISTS auteur TEXT,
+	ADD COLUMN IF NOT EXISTS etwin_id UUID UNIQUE,
+	ADD COLUMN IF NOT EXISTS etwin_version UUID;
+
 -- Réglages changés dans l'administration ; absents : valeurs de .env
 CREATE TABLE IF NOT EXISTS reglages (
 	cle TEXT PRIMARY KEY,

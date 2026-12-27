@@ -7,6 +7,6 @@ export async function request(path, { token, authorization = token && 'Bearer ' 
 		headers: { Accept: 'application/json', ...authorization && { Authorization: authorization }, ...body && { 'Content-Type': 'application/json' } },
 	});
 	const j = await r.json().catch(() => null);
-	if (!r.ok || !j) throw new Error(`${path} : réponse ${r.status}`);
+	if (!r.ok || !j) throw Object.assign(new Error(`${path.split('?')[0]} : réponse ${r.status}`), { response: r.status });
 	return j;
 }

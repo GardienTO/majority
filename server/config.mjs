@@ -38,7 +38,8 @@ export const DATABASE_URL = env('DATABASE_URL');
 if (LOCAL_LOGIN && SECURE) die('MAJORITY_CONNEXION_LOCALE est refusée en https : n\'importe qui entrerait sous n\'importe quel nom.');
 
 const uri = envUrl('ETERNALTWIN_URL'), client = env('ETERNALTWIN_CLIENT_ID'), secret = env('ETERNALTWIN_CLIENT_SECRET');
-export const ETERNALTWIN = uri && client && secret ? { uri, api: envUrl('MAJORITY_ETWIN_API', uri), client, secret } : null;
+export const ETERNALTWIN = uri && client && secret ? { uri, api: envUrl('MAJORITY_ETWIN_API', uri), client, secret, forum: process.env.MAJORITY_ETWIN_FORUM || null } : null;
+if (ETERNALTWIN?.forum && !/^([a-z_][a-z0-9_]{0,31}|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.test(ETERNALTWIN.forum)) die('MAJORITY_ETWIN_FORUM : clé ou id d\'une section du forum d\'Eternaltwin attendu.');
 const test = secret === DEV_SECRET;
 if (test && SECURE) die('le secret Eternaltwin de développement est refusé en https.');
 

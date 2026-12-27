@@ -25,6 +25,10 @@ const essayer = (url, corps) => poster('api/forum/' + url, corps).catch(e => ale
 
 const entete = titre => html('div', 'headforum', `<ul class="titlesforum"><li><a href="forum">Forums</a></li><li${titre ? '' : ' class="last"'}><a href="forum">Majority</a></li>`
 	+ (titre ? `<li class="last">${esc(titre)}</li>` : '') + '</ul>');
+// Rien si le joueur peut écrire ; sur le forum partagé, il doit aussi l'avoir permis à la connexion
+const invitation = (d, sujet = '') => d.membre && !d.sansAcces ? null
+	: creer('span', {}, lien(d.section ? 'auth/etwin?forum=' + sujet : './', d.membre ? 'Reconnectez-vous' : 'Connectez-vous'), d.membre ? ' en acceptant l\'écriture sur le forum.' : ' pour écrire sur le forum.');
+const partage = url => url ? creer('p', { className: 'share' }, 'Forum partagé avec Eternaltwin · ', creer('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'voir sur le site d\'Eternaltwin' })) : '';
 const menu = (...l) => creer('ul', { className: 'menuforum' }, ...l.filter(Boolean).map(x => creer('li', { className: x.gauche ? 'left' : '' }, x.gauche ?? x)));
 
 function pages(p, n, url) {
@@ -96,7 +100,7 @@ function editeur({ nom = null, titre = null, texte = '', bouton = 'Envoyer', cit
 function listeSujets(d) {
 	racine.append(entete(), menu(
 		d.sujets.some(s => s.nouveaux) && { gauche: vert('Tout est lu', async () => await essayer('tout-lu') && recharger()) },
-		d.membre ? plume(vert('Nouveau sujet', 'forum?nouveau')) : creer('span', {}, lien('./', 'Connectez-vous'), ' pour écrire sur le forum.')));
+		invitation(d) ?? plume(vert('Nouveau sujet', 'forum?nouveau'))));
 	const corps = creer('tbody');
 	for (const s of d.sujets) {
 		const url = 'forum?t=' + s.id;
@@ -112,7 +116,7 @@ function listeSujets(d) {
 	}
 	const nav = () => pages(d.page, d.pages, p => 'forum?p=' + p);
 	racine.append(nav(), creer('table', { className: 'nicetable' },
-		html('thead', '', '<tr><th class="forummainth">Sujet</th><th class="forummesth">Rép.</th><th class="forumauthorth">Auteur</th><th class="forumdateth">Dernier message</th></tr>'), corps), nav());
+		html('thead', '', '<tr><th class="forummainth">Sujet</th><th class="forummesth">Rép.</th><th class="forumauthorth">Auteur</th><th class="forumdateth">Dernier message</th></tr>'), corps), nav(), partage(d.section));
 }
 
 // ---- Un sujet
@@ -131,10 +135,10 @@ function message(m, i, d) {
 		});
 		contenu.replaceChildren(ed);
 		ed.zone.focus();
-	}), ' · ', action('effacer', async () => {
+	}), ...m.effacable ? [' · ', action('effacer', async () => {
 		const r = confirm('Effacer ce message ?') && await essayer('effacer', { id: m.id });
 		if (r) r.reste ? recharger() : aller('forum');
-	})) : null;
+	})] : []) : null;
 	const image = m.moderation ? 'img/mouton_avatar.png' : m.avatar;
 	const photo = image && creer(m.moderation ? 'span' : 'a', { className: 'avatar40' + (m.moderation ? ' mouton' : ''), ...!m.moderation && { href: 'user?id=' + m.joueur } }, creer('span', { className: 'corneravatar40' }), creer('img', { src: image, alt: '', width: 40, height: 40 }));
 	return creer('li', { className: i % 2 ? 'even' : '', id: 'm' + m.id }, creer('div', { className: 'msgcont' }, creer('div', { className: 'separator' },
@@ -151,7 +155,7 @@ function pageSujet(d) {
 	document.title = s.titre + ' - Forum de Majority';
 	const url = p => `forum?t=${s.id}&p=${p}`;
 	const basculer = (quoi, oui, texte) => vert(texte, async () => await essayer(quoi, { id: s.id, oui }) && recharger());
-	const vrai = s.id > 0, peut = d.membre && vrai && (!s.ferme || d.admin), modere = d.admin && vrai;
+	const vrai = s.id > 0, invite = vrai && invitation(d, s.id), peut = vrai && !invite && (!s.ferme || d.admin && !d.section), modere = d.admin && vrai;
 	const reponse = peut && editeur({
 		nom: 'Votre réponse', citations: d.citations,
 		envoyer: async c => {
@@ -174,24 +178,26 @@ function pageSujet(d) {
 	racine.append(entete(s.titre), menu(
 		{ gauche: vert('« Sujets', 'forum') },
 		s.ferme && creer('span', {}, creer('img', { src: 'img/forum/locked.gif', alt: '' }), ' Sujet fermé'),
-		modere && basculer('epingler', !s.epingle, s.epingle ? 'Détacher' : 'Épingler'), modere && basculer('fermer', !s.ferme, s.ferme ? 'Rouvrir' : 'Fermer'),
+		modere && (!s.url || s.epingle) && basculer('epingler', !s.epingle, s.epingle ? 'Détacher' : 'Épingler'), modere && !s.url && basculer('fermer', !s.ferme, s.ferme ? 'Rouvrir' : 'Fermer'),
 		peut ? plume(vert('Répondre', () => {
 			reponse.scrollIntoView({ block: 'center' });
 			reponse.zone.focus();
-		})) : !d.membre && creer('span', {}, lien('./', 'Connectez-vous'), ' pour écrire sur le forum.')), nav(), ul, nav(), reponse || '');
+		})) : invite), nav(), ul, nav(), reponse || '', partage(s.url));
 	if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 function nouveauSujet(p) {
 	racine.append(entete('Nouveau sujet'), menu({ gauche: vert('« Sujets', 'forum') }));
-	racine.append(p.moi ? editeur({
+	if (!p.moi) return racine.append(connexion(p));
+	const invite = invitation(p.donnees);
+	racine.append(invite ? creer('p', {}, invite) : editeur({
 		nom: 'Message', titre: '', annuler: () => aller('forum'),
 		envoyer: async c => {
 			const r = await essayer('sujet', c);
 			if (r) aller('forum?t=' + r.id);
 			return !!r;
 		},
-	}) : connexion(p));
+	}));
 }
 
 const devoiler = e => e.target.closest?.('.spoil')?.classList.add('on');

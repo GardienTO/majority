@@ -3,6 +3,7 @@
 import { ETERNALTWIN, adminFromEnv } from '../config.mjs';
 import { db, transaction } from '../core/db.mjs';
 import { HttpError } from '../core/errors.mjs';
+import { LINKED } from './etforum.mjs';
 import { FORUM } from './forum.mjs';
 import { avatarUrl, setAvatar, isAdmin } from './players.mjs';
 import { annuler } from './rendezvous.mjs';
@@ -91,7 +92,7 @@ async function parties({ filtre, p }) {
 }
 
 const moderation = ({ p }) => paginer(p, () => db.val('SELECT COUNT(*)::int FROM forum_messages'), async debut => ({
-	messages: await db.all(`SELECT m.id, m.sujet, m.texte, m.cree, m.joueur, COALESCE(j.pseudo, 'Modération') AS pseudo, s.titre FROM forum_messages m LEFT JOIN joueurs j ON j.id = m.joueur
+	messages: await db.all(`SELECT m.id, m.sujet, m.texte, m.cree, m.joueur, COALESCE(j.pseudo, m.auteur, 'Modération') AS pseudo, s.titre, ${LINKED} AND m.etwin_id IS NOT NULL AS relie FROM forum_messages m LEFT JOIN joueurs j ON j.id = m.joueur
 		JOIN forum_sujets s ON s.id = m.sujet ORDER BY m.id DESC LIMIT ${PAR_PAGE} OFFSET $1`, debut),
 	punis: await db.all('SELECT id, pseudo, banni, muet_jusqu FROM joueurs WHERE banni OR muet_jusqu > now() ORDER BY LOWER(pseudo) LIMIT 100'),
 }));

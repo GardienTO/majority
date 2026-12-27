@@ -231,7 +231,7 @@ async function moderation() {
 		creer('h2', { textContent: 'Derniers messages du forum' }),
 		table(['Date', 'Joueur', 'Message', ''], d.messages.map(m => rang(le(m.cree), m.joueur ? lienJoueur(m.joueur, m.pseudo, encore) : m.pseudo,
 			creer('div', { className: 'forumtext' }, creer('a', { href: 'forum?t=' + m.sujet, textContent: m.titre }), creer('p', { textContent: m.texte.length > 400 ? m.texte.slice(0, 400) + '…' : m.texte })),
-			bouton('Effacer', async () => {
+			m.relie ? 'Eternaltwin' : bouton('Effacer', async () => {
 				if (!confirm(`Effacer ce message de ${m.pseudo} ?`)) return;
 				await agir('message', { id: m.id });
 				await encore();

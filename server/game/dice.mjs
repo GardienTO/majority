@@ -23,3 +23,5 @@ export function lancer(texte, avant = '') {
 	};
 	return texte.replace(TIRAGE, relancer).replace(CODE, relancer);
 }
+// Message écrit ailleurs : un tirage n'y vaut rien, il reste un simple texte
+export const recopier = texte => texte.replace(TIRAGE, '[$1 : $2]');
