@@ -195,6 +195,4 @@ h1 { margin: 12px 20px 0; font-size: 18pt; }
 	.bestof tr { display: grid; grid-template-columns: 1fr; margin-bottom: 8px; }
 	.bestof .box { width: 100%; }
 }
-/* Le chronomètre du jeu a 3 pixels de vide autour */
-nav img[src$="timer.gif"] { width: 22px; height: 22px; margin: -3px; }
 #moutons { text-wrap: balance; }

@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 const src = path.resolve(import.meta.dirname, 'src');
 const pages = Object.fromEntries(fs.readdirSync(src).filter(f => f.endsWith('.html')).map(f => [f.slice(0, -5), path.join(src, f)]));
 
-const MENU = [['menu_play.png', 'play', 'Jouer !'], ['menu_stats.png', 'stats', 'Mes Stats'], ['menu_ranks.png', 'ranks', 'Classement'], ['menu_lol.png', 'bestof', 'Bêtisier'], ['timer.gif', 'rendez-vous', 'Rendez-vous'], ['menu_forum.png', 'forum', 'Forum']];
+const MENU = [['menu_play.png', 'play', 'Jouer !'], ['menu_stats.png', 'stats', 'Mes Stats'], ['menu_ranks.png', 'ranks', 'Classement'], ['menu_lol.png', 'bestof', 'Bêtisier'], ['menu_rdv.png', 'rendez-vous', 'Rendez-vous'], ['menu_forum.png', 'forum', 'Forum']];
 
 // Chaque page ne contient que son titre (1re ligne, en commentaire) et son contenu
 const CADRE = {
