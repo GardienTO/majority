@@ -1,0 +1,21 @@
+body { width: 320px; margin: 0; background: #ebebeb; color: #424242; font: 10pt "Trebuchet MS", Arial, sans-serif; }
+header { padding: 6px 12px; background: #cadbeb; border-bottom: 1px solid #91c1e4; text-align: center; }
+header img { display: block; margin: auto; }
+main { max-height: 300px; padding: 10px 12px 2px; overflow-y: auto; }
+p { margin: 0 0 8px; }
+.note { color: #5c676f; font-size: 9pt; }
+.rdv { margin-bottom: 8px; padding: 8px 10px; border: 1px solid #91c1e4; border-radius: 6px; background: #eff4f9; }
+.rdv h2 { margin: 0; color: #1f6fa8; font-size: 11pt; }
+.rdv p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.rdv .oui { color: #5d6b00; font-weight: bold; }
+.rdv .oui img { margin-right: 4px; vertical-align: -3px; }
+.annule h2 { text-decoration: line-through; }
+.annule .etat { color: #b23a30; font-weight: bold; }
+button { box-sizing: border-box; height: 28px; padding: 0 8px; border: 6px solid transparent; border-image: url("bleu.gif") 6 fill; background: none; color: #0d5e93; font: inherit; line-height: 1; cursor: pointer; }
+.principal { display: block; margin: 6px auto 8px; border-image-source: url("vert.gif"); color: #4f5a00; }
+button:hover { text-decoration: underline; }
+footer { padding: 10px 12px; border-top: 1px solid #ccc; font-size: 9pt; }
+footer label { display: block; margin-bottom: 8px; }
+select { height: 28px; margin-left: 4px; border: 1px solid #91c1e4; border-radius: 4px; background: #fff; font: inherit; }
+#resultat { margin: 6px 0 0; }
+#resultat:empty { display: none; }

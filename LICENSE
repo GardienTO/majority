@@ -1,0 +1,17 @@
+Majority — portage HTML5
+
+Majority © Motion Twin. Ce portage réécrit le jeu en JavaScript d'après son client Flash. Il est distribué sous licence
+Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International
+(CC BY-NC-SA 4.0) :
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr
+
+Vous pouvez le copier, le modifier et le redistribuer, à condition :
+- de créditer Motion Twin (jeu d'origine) et ce portage ;
+- de ne pas en faire un usage commercial ;
+- de distribuer vos modifications sous la même licence.
+
+Les questions (server/data/questions.json.gz) viennent de Studio Quiz, publié par Motion Twin
+(https://github.com/motion-twin/studioquiz) sous la même licence : voir server/data/LICENCE-QUESTIONS.txt.
+
+Les images (src/public/) viennent des sites d'origine (Majority, Muxxu, Twinoid) et de web.archive.org : elles ne sont pas couvertes par cette licence et
+restent la propriété de Motion Twin.

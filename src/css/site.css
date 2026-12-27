@@ -1,0 +1,200 @@
+/* Habillage Muxxu et feuille de style du jeu d'origine */
+:root { color-scheme: only light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: url("/img/design/bg_repeat.gif"); color: #424242; font: 10pt "Trebuchet MS", Arial, Verdana, sans-serif; }
+h1, h2, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: #2D89C5; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #2D89C5; outline-offset: 2px; }
+
+/* bandeau rouge du haut, commun aux jeux Muxxu */
+.barre { height: 34px; background: #b62816 url("/img/design/top_bg.gif") repeat-x; }
+.barre > div { display: flex; max-width: 900px; height: 34px; margin: auto; }
+.barre a { display: block; height: 34px; color: #fff; text-decoration: none; white-space: nowrap; }
+.barre .minilogo { padding: 9px 8px 0; }
+#moi { display: flex; gap: 2px; margin-left: auto; min-width: 0; }
+#moi li { min-width: 0; background: url("/img/design/navbut.png") repeat-x; }
+#moi li:hover { background-image: url("/img/design/navbutover.png"); }
+#moi a { padding: 8px 12px 0; }
+#moi .moi a { display: flex; gap: 6px; align-items: center; padding: 0 10px 0 6px; }
+#moi .moi span { overflow: hidden; text-overflow: ellipsis; }
+#moi img { border-radius: 3px; object-fit: cover; }
+.annonce { margin: 4px 0 8px; padding: 7px 12px; border: 1px solid #ffbf1f; border-radius: 6px; background: #fff3cf; font-weight: bold; text-align: center; }
+.tete { background: url("/img/design/head_bg_repeat_twinoid.jpg") repeat-x; }
+header { position: relative; max-width: 900px; height: 169px; margin: auto; background: url("/img/design/head.jpg") no-repeat 50% 0; }
+/* Le lien s'arrête au-dessus du menu, que le dessin recouvre en partie */
+.logo { position: absolute; top: 2px; left: 0; width: 470px; height: 116px; }
+.logo img { display: block; width: 611px; height: auto; pointer-events: none; }
+header nav { position: absolute; bottom: 9px; left: -10px; }
+header nav ul { display: flex; flex-wrap: wrap; }
+header nav a { display: block; padding: 11px 20px; color: #808080; font-size: 11pt; font-weight: bold; text-decoration: none; }
+header nav a:hover, header nav a[aria-current] { color: #5f5858; text-shadow: #fff 1px 1px 0, #fff -1px -1px 0; }
+header nav img { vertical-align: -20%; }
+.pastille { display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 8px; background: #b62816; color: #fff; font-size: 8pt; line-height: 16px; text-align: center; text-shadow: none; }
+main { max-width: 900px; margin: auto; padding: 6px 0; background: url("/img/design/topmaincontent.gif") no-repeat 50% 0, url("/img/design/bottommaincontent.gif") no-repeat 50% 100%; }
+.contenu { min-height: 380px; padding: 4px 10px 10px; background: url("/img/design/bgmaincontent.gif") repeat-y 50% 0; }
+footer { position: relative; isolation: isolate; margin-top: 24px; padding: 7px 8px 6px; background: #b62816; color: #fff; font-size: 9pt; text-align: center; }
+footer::before, footer::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; height: 15px; background: url("/img/design/bottom_bg.gif") repeat-x 0 -3px; }
+footer::before { top: 0; }
+footer::after { bottom: 0; background-position: 0 100%; }
+footer a { color: #fff; }
+footer img { vertical-align: -3px; }
+footer div { margin-top: 2px; font-size: 8pt; opacity: .75; }
+
+.button { display: block; width: 84px; height: 28px; margin: 0 auto; background: url("/img/design/buttonblue_s.gif") no-repeat; color: #0d5e93; font-size: 8pt; line-height: 28px; text-align: center; text-decoration: none; }
+.button:hover { background-image: url("/img/design/buttonblue_s_over.gif"); }
+.button.long { width: 141px; background-image: url("/img/design/buttonblue.gif"); }
+.button.long:hover { background-image: url("/img/design/buttonblue_over.gif"); }
+input { margin: 3px; padding: 3px 5px; border: 1px solid #798A00; border-radius: 5px; background: #fff; }
+.warning, .help { margin: 20px; padding: 10px; border-radius: 10px; }
+.warning { background: #F1DFDC; color: #C94A3F; }
+.help { background: #E9EEC6; color: #798A00; }
+.erreur { color: #C94A3F; }
+.vide { text-align: center; }
+h1 { margin: 12px 20px 0; font-size: 18pt; }
+
+.intro { max-width: 600px; margin: auto; }
+.intro h1, .intro h2, .intro p { text-align: center; }
+.intro h2 { font-size: 8pt; font-weight: normal; }
+.intro p { margin: 20px; }
+.intro li { margin-left: 10px; line-height: 1.6; }
+.intro li img { vertical-align: -25%; }
+.intro .ready { width: 160px; margin: 20px auto; padding: 10px; border-radius: 10px; background: #E9EEC6; color: #798A00; }
+.connexion { text-align: center; }
+.connexion form { margin-top: 12px; }
+.connexion .button { margin: 6px auto; }
+
+/* fiche d'un joueur à gauche, ses statistiques à droite */
+.profil { display: flex; gap: 24px; align-items: flex-start; margin: 14px 20px 20px; }
+.profil > :last-child { flex: 1; min-width: 0; }
+.profil .trophees { margin: 0 0 14px; }
+.profil .stats { width: 100%; border-collapse: collapse; }
+.profil .stats th { text-align: left; }
+.profil .stats th, .profil .stats td { padding: 4px; border-bottom: 1px dotted #91c1e4; }
+.fiche { display: flex; gap: 16px; align-items: flex-start; flex: none; width: 440px; max-width: 100%; padding: 12px; border: 1px solid #91c1e4; border-radius: 6px; background: #eff4f9; }
+.fiche .photo { flex: none; width: 110px; font-size: 8pt; text-align: center; }
+.fiche .photo img { display: block; width: 110px; height: 110px; margin-bottom: 5px; border: 1px solid #91c1e4; border-radius: 6px; background: #fff; object-fit: cover; }
+.fiche dl { flex: 1; display: grid; grid-template-columns: auto auto; margin: 0; }
+.fiche dt, .fiche dd { margin: 0; padding: 4px 0; border-bottom: 1px dotted #91c1e4; }
+.fiche dd { font-weight: bold; text-align: right; }
+
+.table { width: 400px; max-width: 100%; margin: auto; text-align: right; }
+.table td, .table th { padding: 2px 4px; }
+.ranks th, .ranks td { width: 80px; }
+.ranks .first, .ranks th:first-child { width: 20px; text-align: left; }
+.ranks .moi td { background: #E9EEC6; }
+.trophees { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 0 20px 20px; }
+.titre { padding: 4px 10px; border-radius: 7px; background: #cadbeb; color: #2D89C5; font-weight: bold; }
+.search { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 16px; }
+.search .button { margin: 0; }
+.pagination { display: flex; justify-content: center; gap: 14px; margin: 14px; color: #798a00; font-size: 9pt; font-weight: bold; }
+.pagination a { color: #798a00; }
+.pagination span:empty { width: 70px; }
+
+.bestof { width: 100%; border-spacing: 3px; }
+.bestof th { padding: 10px; border-left: 3px solid #2D89C5; border-bottom: 1px solid #96bfe0; background: #cadbeb; color: #2D89C5; font-size: 9pt; text-align: left; }
+.bestof td { padding: 2px; border-bottom: 1px solid #96bfe0; background: #cadbeb; }
+.box { display: flex; width: 200px; height: 22px; border: 1px solid; outline: 1px solid #fff; overflow: hidden; }
+.cpt { flex: 0 0 22px; color: #fff; font-size: 12pt; font-weight: bold; line-height: 20px; text-align: center; }
+.box .a { flex: 1; overflow: hidden; line-height: 20px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Couleurs des trois réponses */
+.a0 { --fonce: #C94A3F; --clair: #F1DFDC; }
+.a1 { --fonce: #798A00; --clair: #E9EEC6; }
+.a2 { --fonce: #694E72; --clair: #CCBED1; }
+.box { color: var(--fonce); border-color: var(--fonce); background: var(--clair); }
+.cpt { background: var(--fonce); }
+
+#jeu { position: relative; }
+#bar { width: 218px; height: 20px; margin: 6px 0 0 auto; padding: 0 8px 0 0; border-radius: 5px; background: #ddd; color: #888; font-weight: bold; }
+#bar > * { float: right; }
+#lifes, #players { height: 20px; text-align: right; line-height: 20px; }
+#lifes { width: 40px; padding-right: 20px; background: url("/img/life.png") no-repeat right top; }
+#players { width: 47px; margin-right: 10px; padding-right: 22px; background: url("/img/user.png") no-repeat right top; }
+#help { width: 30px; height: 20px; background: url("/img/help.png") no-repeat 10px 0; }
+#sound { width: 16px; height: 16px; margin-left: 5px; background: url("/img/sound_on.png") no-repeat; }
+#sound.off { background-image: url("/img/sound_off.png"); }
+#mdr { width: 42px; height: 20px; border: 1px solid; border-color: #F2FFFF #2D89C5 #2D89C5 #fff; border-radius: 3px; background: #cadbeb; color: #2D89C5; font-size: 8pt; font-weight: bold; line-height: 17px; }
+#mdr:hover { background: #fff; }
+
+#status { position: relative; min-height: 85px; margin-top: 5px; padding: 5px 10px; background: #cadbeb url("/img/headforum.jpg") no-repeat 50% 0; color: #2D89C5; font-weight: bold; }
+#status > .button { margin-top: 14px; }
+#status .name { color: inherit; }
+.wtime { padding-left: 24px; background: url("/img/timer.gif") no-repeat 0 50%; font-size: 12pt; white-space: nowrap; }
+.question { font-size: 12pt; }
+.qtime, .qid { position: absolute; top: -11px; height: 22px; border: 1px solid #9ec1dd; border-radius: 7px; background: #cadbeb; line-height: 20px; }
+.qtime { right: 10px; z-index: 1; width: 60px; padding-left: 24px; background: #cadbeb url("/img/timer.gif") no-repeat 0 -1px; font-size: 10pt; }
+.qid { left: 10px; padding: 0 8px; font-size: 8pt; font-weight: normal; }
+.question .title { display: block; min-height: 39px; padding: 10px 4px 4px; text-align: center; }
+.answers { display: flex; margin-left: 100px; gap: 20px; }
+.answers button { display: flex; align-items: center; width: 192px; min-height: 22px; border: 1px solid var(--fonce); outline: 1px solid #e0e4ed; outline-offset: 0; background: var(--clair); color: var(--fonce); font-weight: bold; text-align: center; }
+.answers button:disabled { cursor: default; }
+.answers b { align-self: stretch; padding: 0 5px; border-radius: 0 4px 4px 0; background: var(--fonce); color: var(--clair); }
+.answers span { flex: 1; }
+.answers .small { font-size: 10pt; }
+.answers .count { flex: none; margin-right: 4px; font-size: 8pt; opacity: .6; }
+.answers .mine { border-color: #000; outline: 3px solid #fff; }
+.answers .good { border-color: #cadbeb; background: #fff; }
+.answers .good.mine { border-color: #000; }
+.answers .good b, .interactive button:hover b { color: #fff; }
+.interactive button:hover, .interactive button:focus-visible { background: #fff; }
+.interactive button:focus-visible { outline: 3px solid #2D89C5; }
+
+#sheeps { display: block; width: 100%; max-width: 870px; margin: 4px auto; aspect-ratio: 870 / 80; touch-action: manipulation; }
+#gameover p { margin: 5px; }
+#gameover button { font-weight: bold; text-decoration: underline; }
+
+.voile { position: fixed; z-index: 8; inset: 0; background: #0006; }
+.sitePopup { position: absolute; z-index: 9; top: 71px; left: 125px; width: 654px; padding: 5px 0 10px; border: 2px solid #b6be79; border-radius: 10px; background: #ebebeb url("/img/design/confirm.gif") no-repeat 25px center; }
+.sitePopup p { min-height: 20px; margin: 5px 10px 5px 80px; line-height: 18px; }
+.sitePopup img { vertical-align: -25%; }
+
+.players { display: grid; grid-template-columns: repeat(auto-fill, 82px); justify-content: center; gap: 6px; margin-top: 8px; }
+.players li { position: relative; height: 56px; border: 1px solid #EBEBEB; border-radius: 5px; color: #888; }
+.players .name { position: absolute; left: 5px; right: 5px; overflow: hidden; color: #2D89C5; font-size: 8pt; line-height: 16px; text-decoration: none; white-space: nowrap; }
+.players .avatar { position: absolute; top: 18px; left: 5px; width: 32px; height: 32px; border: 1px solid #888; overflow: hidden; }
+.players .avatar img { display: block; object-fit: cover; }
+.players .mouton .avatar { background: #cadbeb; }
+.players .pts { position: absolute; right: 4px; bottom: 3px; font-size: 8pt; }
+.players .no { background: #ddd; }
+.players .unk { background: #BBB; }
+.players .unk .avatar { border-color: #DDD; }
+.players .mdr::after { content: ""; position: absolute; left: 55px; top: 30px; width: 16px; height: 16px; background: url("/img/user.png") no-repeat; }
+.players .a0, .players .a1, .players .a2 { border-color: var(--fonce); background: var(--clair); }
+.players :is(.a0, .a1, .a2) :is(.name, .pts) { color: var(--fonce); }
+.players :is(.a0, .a1, .a2) .avatar { border-color: var(--fonce); }
+.players .ko { background: #EBEBEB; opacity: .3; }
+.players .ko .name { text-decoration: line-through; }
+
+.bulle { position: absolute; z-index: 10; width: 260px; padding: 5px 10px 8px; border: 1px solid #5b9cc9; border-radius: 6px; background: #fff; box-shadow: 2px 2px 1px #5b9cc980; color: #424242; font-size: 9pt; line-height: 18px; pointer-events: none; }
+.bulle strong { display: block; margin-bottom: 2px; padding-left: 16px; border-bottom: 1px dotted #aaa; background: url("/img/help.png") no-repeat -2px 1px; font-size: 10pt; }
+
+@media (max-width: 899px) {
+	main, .contenu { background: #f3f3f3; }
+	#status { background-size: cover; }
+}
+@media (max-width: 700px) {
+	#moi a { padding: 8px 8px 0; }
+	.points { display: none; }
+	.profil { flex-direction: column; align-items: stretch; margin: 14px 10px 20px; }
+	.fiche { width: auto; }
+	header { height: auto; min-height: 120px; padding: 8px 10px; background-size: auto 100%; }
+	.logo, header nav { position: static; }
+	.logo { display: block; width: auto; height: auto; }
+	.logo img { max-width: 320px; width: 80%; }
+	header nav { margin: 4px -10px -8px; padding: 0 1px; background: #ebebeb; }
+	header nav a { padding: 10px 9px; }
+	.answers { flex-direction: column; margin-left: 0; align-items: center; gap: 8px; padding-bottom: 6px; }
+	.answers button { width: 100%; max-width: 340px; min-height: 40px; }
+	.answers b { display: grid; place-items: center; width: 34px; }
+	.players { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 4px; }
+	.sitePopup { position: fixed; top: 25%; left: 10px; right: 10px; width: auto; }
+	.bestof tr { display: grid; grid-template-columns: 1fr; margin-bottom: 8px; }
+	.bestof .box { width: 100%; }
+}
+/* Le chronomètre du jeu a 3 pixels de vide autour */
+nav img[src$="timer.gif"] { width: 22px; height: 22px; margin: -3px; }
+#plus, #moutons { text-wrap: balance; }

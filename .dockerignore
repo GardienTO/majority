@@ -1,0 +1,8 @@
+.env
+.git
+REPRISE.md
+addon-pret
+build
+data
+node_modules
+public

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<title>Majority</title>
+<link rel="stylesheet" href="fenetre.css">
+</head>
+<body>
+<header><img src="logo.png" alt="Majority" width="177" height="50"></header>
+<main id="liste" aria-live="polite"><p class="note">Lecture des rendez-vous...</p></main>
+<footer>
+<p>Vous êtes prévenu quand la salle ouvre, 5 minutes avant l'heure.</p>
+<label>Me prévenir aussi
+<select id="avance"><option value="0">jamais avant</option><option value="15">15 minutes avant</option><option value="60">1 heure avant</option><option value="1440">1 jour avant</option></select></label>
+<button id="essai" type="button">Essayer une notification</button>
+<p id="resultat" class="note" role="status"></p>
+</footer>
+<script type="module" src="fenetre.js"></script>
+</body>
+</html>

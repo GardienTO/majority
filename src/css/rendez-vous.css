@@ -1,0 +1,48 @@
+.cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 20px 14px; }
+.rdv, .proposer { display: flex; flex-direction: column; min-height: 160px; padding: 14px; border: 1px solid #91c1e4; border-radius: 8px; background: #eff4f9; }
+.rdv.annule { opacity: .75; }
+h2.partie { margin: 18px 20px 8px; font-size: 13pt; }
+.rdv h3 { margin: 0; color: #2d89c5; font-size: 15pt; line-height: 1.2; }
+.rdv p { margin: 0; }
+.rdv .texte { margin-top: 4px; overflow-wrap: anywhere; }
+.note, .pied, .fuseau { color: #6b7780; font-size: 9pt; }
+.fuseau { text-align: center; }
+
+.rdv .ligne { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 12px; }
+.venants { display: inline-flex; flex-wrap: wrap; gap: 3px; align-items: center; color: #6b7780; font-weight: normal; }
+.venants:empty { display: none; }
+.venants img { display: block; border: 1px solid #91c1e4; border-radius: 4px; background: #fff; object-fit: cover; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+/* Boutons d'origine, étirés à la largeur du texte */
+.gros, .agenda summary { box-sizing: border-box; display: inline-flex; gap: 5px; align-items: center; justify-content: center; min-width: 84px; height: 28px; padding: 0 6px; border: 6px solid transparent; border-image: url("/img/design/buttonblue.gif") 6 fill; color: #0d5e93; font-size: 9pt; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.gros:hover, .agenda summary:hover { border-image-source: url("/img/design/buttonblue_over.gif"); }
+.gros.oui { border-image-source: url("/img/forum/buttongreen_s.gif"); color: #4f5a00; }
+.gros.oui:hover { border-image-source: url("/img/forum/buttongreen_s_over.gif"); }
+.gros:disabled { opacity: .6; cursor: default; }
+.agenda { position: relative; }
+.agenda summary { list-style: none; }
+.agenda summary::-webkit-details-marker, .proposer summary::-webkit-details-marker { display: none; }
+.agenda > div { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; min-width: 100%; border: 1px solid #2d89c5; background: #fff; }
+.agenda div a { display: block; padding: 8px 14px; color: #424242; text-decoration: none; white-space: nowrap; }
+.agenda div a:first-child { font-weight: bold; }
+.agenda div a:hover, .agenda div a:focus-visible { background: #dcebf6; }
+.pied { display: flex; gap: 4px; align-items: baseline; margin-top: auto !important; padding-top: 12px; }
+.pied span { margin-left: auto; }
+.pied button { margin-left: auto; color: #c94a3f; text-decoration: underline; }
+
+#page > .erreur { margin: 0 20px 10px; }
+#page > .erreur:empty, .proposer .erreur:empty { display: none; }
+.proposer:not([open]) { min-height: 0; padding: 0; border: 0; background: none; }
+.proposer summary { align-self: flex-start; width: max-content; list-style: none; }
+.proposer form { margin-top: 10px; }
+.champs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.proposer input, .proposer select { height: 34px; margin: 0; padding: 0 8px; border: 1px solid #91c1e4; background: #fff; }
+.proposer .mot { flex: 1 1 200px; min-width: 0; }
+.proposer p { margin: 8px 0 0; }
+.proposer:not([open]) { grid-column: 1 / -1; }
+@media (max-width: 700px) {
+	.cartes { grid-template-columns: minmax(0, 1fr); margin: 0 8px 14px; }
+	.rdv, .proposer { min-height: 0; }
+	.gros, .agenda summary { height: 36px; }
+}
